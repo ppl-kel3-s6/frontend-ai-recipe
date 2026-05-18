@@ -4,7 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import AuthLayout from "../../layouts/AuthLayout";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const navigate  = useNavigate();
 
   const [email, setEmail]           = useState("");
@@ -142,6 +142,7 @@ export default function LoginPage() {
         {/* Google */}
         <button
           type="button"
+          onClick={loginWithGoogle}
           className="w-full bg-[#F2CC8F] text-[#2C2C2C] font-semibold py-3 rounded-2xl shadow-md hover:bg-[#e6c185] flex items-center justify-center gap-2 text-sm transition"
         >
           <img

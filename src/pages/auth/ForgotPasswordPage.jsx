@@ -1,33 +1,37 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AuthLayout from "../../layouts/AuthLayout";
+import authService from "../../services/authService";
 
 export default function ForgotPasswordPage() {
-  const [email, setEmail]         = useState("");
+  const [email, setEmail]               = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [sent, setSent]           = useState(false);
+  const [sent, setSent]                 = useState(false);
+  const [error, setError]               = useState("");
 
   const handleReset = async (e) => {
     e.preventDefault();
+    setError("");
     setIsSubmitting(true);
 
-    // TODO: ganti dengan → await api.post("/auth/forgot-password", { email })
-    await new Promise((r) => setTimeout(r, 800)); // simulasi network delay
-
-    setIsSubmitting(false);
-    setSent(true);
-
-    window.Swal.fire({
-      title              : "Email Terkirim!",
-      text               : `Instruksi reset password telah dikirim ke ${email}`,
-      icon               : "success",
-      confirmButtonColor : "#E07A5F",
-    });
+    try {
+      await authService.forgotPassword({ email });
+      setSent(true);
+      window.Swal.fire({
+        title              : "Email Terkirim!",
+        text               : `Instruksi reset password telah dikirim ke ${email}`,
+        icon               : "success",
+        confirmButtonColor : "#E07A5F",
+      });
+    } catch (err) {
+      setError(err.message || "Gagal mengirim email. Silakan coba lagi.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <AuthLayout>
-      {/* Header */}
       <div className="text-center mb-8">
         <h2 className="text-3xl font-['Playfair_Display'] font-bold text-[#2C2C2C] mb-4">
           Forgot Password
@@ -52,6 +56,7 @@ export default function ForgotPasswordPage() {
             required
             disabled={sent}
           />
+          {error && <p className="text-red-500 text-[10px] mt-1 ml-4 font-bold">{error}</p>}
         </div>
 
         <button

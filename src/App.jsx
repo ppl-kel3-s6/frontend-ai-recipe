@@ -6,6 +6,7 @@ import LandingPage        from "./pages/LandingPage";
 import LoginPage          from "./pages/auth/LoginPage";
 import RegisterPage       from "./pages/auth/RegisterPage";
 import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
+import ResetPasswordPage  from "./pages/auth/ResetPasswordPage";
 import PantryPage         from "./pages/app/PantryPage";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/login"           element={<LoginPage />} />
           <Route path="/register"        element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password"  element={<ResetPasswordPage />} />
 
           {/* App routes (protected via RequireAuth di dalam masing-masing page) */}
           <Route path="/pantry" element={<PantryPage />} />

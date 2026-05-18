@@ -4,7 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import AuthLayout from "../../layouts/AuthLayout";
 
 export default function RegisterPage() {
-  const { register } = useAuth();
+  const { register, loginWithGoogle } = useAuth();
   const navigate      = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -46,11 +46,11 @@ export default function RegisterPage() {
 
       window.Swal.fire({
         title             : "Registrasi Berhasil!",
-        text              : "Akun Anda telah dibuat.",
+        text              : "Akun Anda telah dibuat. Silakan cek email untuk verifikasi.",
         icon              : "success",
-        timer             : 1500,
+        timer             : 2000,
         showConfirmButton : false,
-      }).then(() => navigate("/pantry"));
+      }).then(() => navigate("/login"));
     } catch (err) {
       setError(err.message || "Registrasi gagal. Silakan coba lagi.");
     } finally {
@@ -172,6 +172,7 @@ export default function RegisterPage() {
         {/* Google */}
         <button
           type="button"
+          onClick={loginWithGoogle}
           className="w-full bg-[#F2CC8F] text-[#2C2C2C] font-semibold py-3 rounded-2xl shadow-md hover:bg-[#e6c185] transition duration-300 flex items-center justify-center gap-2 text-sm"
         >
           <img
