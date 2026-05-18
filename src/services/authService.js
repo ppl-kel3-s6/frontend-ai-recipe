@@ -31,7 +31,7 @@ const authService = {
    * @returns {{ url: string }} — redirect user ke URL ini
    */
   loginWithGoogle: () =>
-    api.post("/auth/google", {}),
+    api.get("/auth/google", false),
 
   /**
    * Kirim email reset password.
@@ -48,6 +48,13 @@ const authService = {
    */
   updatePassword: ({ password, recoveryToken }) =>
     api.post("/auth/update-password", { password }, true, recoveryToken),
+  /**
+   * Sync user profile dengan database lokal (table users).
+   * Middleware backend akan meng-insert user jika belum ada.
+   * @returns {{ user_id: string, email: string }}
+   */
+  syncUser: () =>
+    api.get("/user/me"),
 };
 
 export default authService;
